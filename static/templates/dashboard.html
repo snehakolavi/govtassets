@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ user.role }} Dashboard — School Asset Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal">✦</div>
+      <div>GOVERNMENT SCHOOL<br><small>ASSET MONITORING PORTAL</small></div>
+    </div>
+    <small>{{ user.role | upper }}</small>
+  </header>
+
+  <main>
+    <div class="eyebrow">{{ role_info.num or 'SECURE ACCESS' }}</div>
+    <h1>Welcome,<br><span>{{ user.display_name }}.</span></h1>
+    <p class="intro">{{ role_info.description or 'Access your school asset monitoring workspace.' }}</p>
+
+    <section class="dash-card">
+      <div class="eyebrow">Active session</div>
+      <h2>{{ user.role }} Portal</h2>
+      <p>You are signed in via Flask role-based authentication. Connect your database tables and role modules here.</p>
+      <div class="dash-meta">
+        <div class="meta-box">
+          <small>Username</small>
+          <span>{{ user.username }}</span>
+        </div>
+        <div class="meta-box">
+          <small>Assigned Role</small>
+          <span>{{ user.role }}</span>
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button class="logout-btn" type="submit">Sign out</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>GOVERNMENT SCHOOL ASSET MONITORING SYSTEM • DESIGNED FOR BETTER SCHOOL INFRASTRUCTURE</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>School Asset Portal — Role Access</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal">✦</div>
+      <div>GOVERNMENT SCHOOL<br><small>ASSET MONITORING PORTAL</small></div>
+    </div>
+    <small>DIGITAL PUBLIC EDUCATION</small>
+  </header>
+
+  <main>
+    <div class="eyebrow">A smarter way to care for our schools</div>
+    <h1>Every school.<br><span>Every asset.</span><br>One vision.</h1>
+    <p class="intro">A shared digital space to monitor school infrastructure, manage resources and keep learning environments ready for every student.</p>
+
+    <section class="stage">
+      <div class="scene">
+        <div class="float-tag"><b>LIVE • SCHOOL INFRASTRUCTURE</b>Better spaces. Brighter futures.</div>
+        <div class="scene-copy">
+          <div class="mini">WELCOME TO YOUR SCHOOL</div>
+          <h2>Where futures<br>take shape.</h2>
+          <p>Supporting safe, well-equipped and inspiring government schools.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="roles-head">
+      <div>
+        <div class="eyebrow">Secure access</div>
+        <h3>Choose your role</h3>
+        <p style="margin-top:6px">Swipe to explore the access portals</p>
+      </div>
+      <div class="controls">
+        <button type="button" aria-label="Previous" onclick="move(-1)">‹</button>
+        <button type="button" aria-label="Next" onclick="move(1)">›</button>
+      </div>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="track" id="track">
+        {% for role in roles %}
+        <div class="role{% if selected_role == role.name %} active{% endif %}" data-role="{{ role.name }}" onclick="choose(this)">
+          <div class="num">{{ role.num }}</div>
+          <h4>{{ role.name }}</h4>
+          <p>{{ role.description }}</p>
+          <div class="arrow">↗</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <section class="login-panel{% if selected_role or error %} show{% endif %}" id="login">
+      <h3 id="loginTitle">{{ selected_role + ' Login' if selected_role else 'Sign in' }}</h3>
+      <p>Enter your credentials to continue to your role dashboard.</p>
+      {% if error %}
+      <div class="alert" role="alert">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="role" id="roleInput" value="{{ selected_role or '' }}">
+        <div class="fields">
+          <input name="username" placeholder="Username" autocomplete="username" required>
+          <input name="password" placeholder="Password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="submit" type="submit">Continue to dashboard ↗</button>
+      </form>
+      <div class="hint">Connected to Flask role-based session login. Demo credentials are listed in README.md.</div>
+    </section>
+  </main>
+
+  <footer>GOVERNMENT SCHOOL ASSET MONITORING SYSTEM • DESIGNED FOR BETTER SCHOOL INFRASTRUCTURE</footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
